@@ -1,0 +1,31 @@
+name: Docker Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: false
+          load: true
+          tags: hustoj-alpine:test
+
+      - name: Test image
+        run: |
+          docker run -d --privileged --name test -P hustoj-alpine:test
+          sleep 25
+          docker ps | grep test
+          curl -s -o /dev/null -w "%{http_code}" http://$(docker port test 80) | grep 200
