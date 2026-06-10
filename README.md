@@ -33,15 +33,6 @@ docker run -d --privileged --name hustoj -p 8888:80 hustoj-alpine
 | Web 管理员 | `admin` | `admin` |
 | MySQL | `hustoj` | 随机生成（`docker exec hustoj cat /home/judge/etc/judge.conf`） |
 
-## 构建（代理）
-
-```bash
-docker build \
-  --build-arg HTTP_PROXY=$HTTP_PROXY \
-  --build-arg HTTPS_PROXY=$HTTPS_PROXY \
-  -t hustoj-alpine .
-```
-
 ## 数据持久化
 
 ```bash
